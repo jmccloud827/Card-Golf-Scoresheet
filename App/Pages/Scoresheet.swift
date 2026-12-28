@@ -613,7 +613,7 @@ private struct RoundByRoundView: View {
 }
 
 #Preview {
-    NavigationView {
+    NavigationStack {
         Scoresheet(card: .example)
     }
 }

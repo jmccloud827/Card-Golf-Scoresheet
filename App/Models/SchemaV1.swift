@@ -83,7 +83,8 @@ enum SchemaV1: VersionedSchema {
     final class Player {
         var id = UUID()
         var name: String
-        var picture: Data?
+        /// A small JPEG (see `UIImage.avatarData()`), kept in a file beside the store rather than inside it (DATA-011).
+        @Attribute(.externalStorage) var picture: Data?
         var created = Date.now
         var avatarColorIndex = 0
         var avatarEmoji = "🙂"

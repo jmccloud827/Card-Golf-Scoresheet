@@ -7,7 +7,7 @@ struct PlayerImage: View {
     var body: some View {
         Group {
             if let photoData = player.picture,
-               let uiImage = UIImage(data: photoData) {
+               let uiImage = UIImage.avatar(from: photoData) {
                 Image(uiImage: uiImage)
                     .resizable()
                     .aspectRatio(contentMode: .fill)

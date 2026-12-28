@@ -22,9 +22,7 @@ struct CardsList: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 16) {
                             ForEach(players) { player in
-                                NavigationLink {
-                                    PlayerDetails(player: player)
-                                } label: {
+                                NavigationLink(value: Route.player(player.persistentModelID)) {
                                     PlayerLabel(player: player)
                                         .vertical()
                                 }
@@ -47,9 +45,7 @@ struct CardsList: View {
                                                description: Text("New cards will appear here once added."))
                     } else {
                         ForEach(cards) { card in
-                            NavigationLink {
-                                Scoresheet(card: card)
-                            } label: {
+                            NavigationLink(value: Route.card(card.persistentModelID)) {
                                 CardLabel(card: card)
                             }
                             .swipeActions(allowsFullSwipe: false) {
@@ -75,10 +71,14 @@ struct CardsList: View {
                 }
             }
             .toolbar {
-                Button {
-                    isShowingNewCardSheet = true
-                } label: {
-                    Label("Add Card", systemImage: "plus")
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink(value: Route.about) {
+                        Label("About", systemImage: "info.circle")
+                    }
+                }
+
+                ToolbarItem(placement: .primaryAction) {
+                    addCardButton
                 }
             }
             .fullScreenCover(isPresented: $isShowingNewCardSheet) {
@@ -101,10 +101,44 @@ struct CardsList: View {
                 Text("This will permanently delete this card and its scores.")
             }
             .navigationTitle("Card Golf")
+            .navigationDestination(for: Route.self) { route in
+                destination(for: route)
+            }
         } detail: {
             ContentUnavailableView("No Card Selected",
                                    systemImage: "suit.spade",
                                    description: Text("Choose a card from the list to view its scoresheet."))
+        }
+    }
+
+    /// The one place each `Route` becomes a view (NAV-004).
+    @ViewBuilder
+    private func destination(for route: Route) -> some View {
+        switch route {
+        case let .card(id):
+            if let card = modelContext.model(for: id) as? Card {
+                Scoresheet(card: card)
+            } else {
+                ContentUnavailableView("Card Not Found", systemImage: "suit.spade")
+            }
+
+        case let .player(id):
+            if let player = modelContext.model(for: id) as? Player {
+                PlayerDetails(player: player)
+            } else {
+                ContentUnavailableView("Player Not Found", systemImage: "person.crop.circle.badge.questionmark")
+            }
+
+        case .about:
+            About()
+        }
+    }
+
+    private var addCardButton: some View {
+        Button {
+            isShowingNewCardSheet = true
+        } label: {
+            Label("Add Card", systemImage: "plus")
         }
     }
 

@@ -47,6 +47,10 @@ struct StoreTests {
         #expect(card.hands[0].scores.map(\.value) == [3, 5])
         #expect(card.finished != nil)
         #expect(card.winners.map(\.name) == ["Alice"])
+
+        // Photos were stored inside the database before `.externalStorage`; they must still load.
+        let alice = try #require(card.players.first)
+        #expect(alice.picture == Data((0 ..< 200_000).map { UInt8($0 % 251) }))
     }
 }
 

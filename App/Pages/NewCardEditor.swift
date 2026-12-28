@@ -11,7 +11,7 @@ struct NewCardEditor: View {
     @State private var selectedPlayers: [Player] = []
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             List {
                 TextField("Name", text: $name)
                 

@@ -1,3 +1,4 @@
+import OSLog
 import PhotosUI
 import SwiftUI
 
@@ -32,17 +33,30 @@ struct PlayerLabelEditor: View {
             }
         }
         .photosPicker(isPresented: $showPhotosPicker, selection: $photo, matching: .images)
-        .onChange(of: photo) {
-            Task {
-                if let loaded = try? await photo?.loadTransferable(type: Data.self) {
-                    withAnimation {
-                        player.picture = loaded
-                    }
-                }
-            }
+        .task(id: photo) {
+            await loadPickedPhoto()
         }
         .fullScreenCover(isPresented: $showCamera) {
             cameraView
+        }
+    }
+
+    /// Loads the photo chosen in the library, scaled down for storage.
+    private func loadPickedPhoto() async {
+        guard let photo else {
+            return
+        }
+        do {
+            guard let data = try await photo.loadTransferable(type: Data.self),
+                  let picture = UIImage(data: data)?.avatarData() else {
+                Logger.photos.error("The chosen photo couldn't be read as an image")
+                return
+            }
+            withAnimation {
+                player.picture = picture
+            }
+        } catch {
+            Logger.photos.error("Couldn't load the chosen photo: \(error.localizedDescription)")
         }
     }
 
@@ -53,7 +67,7 @@ struct PlayerLabelEditor: View {
     private var cameraView: some View {
         CameraView(sourceType: .camera) { uiImage in
             withAnimation {
-                player.picture = uiImage?.pngData()
+                player.picture = uiImage?.avatarData()
             }
         }
         .ignoresSafeArea()
