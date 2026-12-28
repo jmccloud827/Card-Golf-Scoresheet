@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Version, legal links and contact (REL-002, REL-003).
+/// Version, Terms and contact (REL-002, REL-003).
 struct About: View {
     var body: some View {
         List {
@@ -9,10 +9,6 @@ struct About: View {
             }
 
             Section("Legal") {
-                Link(destination: .privacyPolicy) {
-                    Label("Privacy Policy", systemImage: "hand.raised")
-                }
-
                 Link(destination: .termsAndConditions) {
                     Label("Terms and Conditions", systemImage: "text.document")
                 }
