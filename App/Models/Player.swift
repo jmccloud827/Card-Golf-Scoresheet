@@ -2,21 +2,7 @@ import Foundation
 import SwiftData
 import SwiftUI
 
-@Model final class Player {
-    var id = UUID()
-    var name: String
-    var picture: Data?
-    var created = Date.now
-    var avatarColorIndex = 0
-    var avatarEmoji = "🙂"
-    @Relationship(inverse: \Card.persistedPlayers) var cards: [Card] = []
-
-    init(name: String) {
-        self.name = name
-        self.avatarColorIndex = AvatarColor.allCases.randomElement()?.rawValue ?? 0
-        self.avatarEmoji = Player.emojiOptions.randomElement() ?? "🙂"
-    }
-
+extension Player {
     var avatarColor: Color {
         AvatarColor(rawValue: avatarColorIndex)?.color ?? .gray
     }
@@ -51,26 +37,30 @@ import SwiftUI
         cards.filter { $0.finished != nil }
     }
 
-    var averageScore: Double {
+    /// The average total across finished cards, or `nil` before the player has finished one.
+    var averageScore: Double? {
+        guard !completedCards.isEmpty else { return nil }
         let totalOfAllCards = completedCards.map { $0.getTotal(for: self) }.reduce(0, +)
-
         return Double(totalOfAllCards) / Double(completedCards.count)
     }
 
-    var bestScore: Int {
-        completedCards.map { $0.getTotal(for: self) }.sorted(by: <).first!
+    /// The lowest total on a finished card, or `nil` before the player has finished one.
+    var bestScore: Int? {
+        completedCards.map { $0.getTotal(for: self) }.min()
     }
 
-    var worstScore: Int {
-        completedCards.map { $0.getTotal(for: self) }.sorted(by: >).first!
+    /// The highest total on a finished card, or `nil` before the player has finished one.
+    var worstScore: Int? {
+        completedCards.map { $0.getTotal(for: self) }.max()
     }
 
     var cardsPlayed: Int {
         completedCards.count
     }
 
+    /// Finished cards where the player had the lowest total, ties included.
     var wins: Int {
-        completedCards.filter { $0.winner.id == id }.count
+        completedCards.filter { $0.isWinner(self) }.count
     }
 
     var winRate: Double {

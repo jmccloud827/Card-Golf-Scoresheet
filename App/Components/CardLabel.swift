@@ -78,12 +78,14 @@ struct CardStatusBadge: View {
 
 private struct CardScoreNumberLine: View {
     let scoreEntries: [(player: Player, score: Int)]
+    let winnerIDs: Set<UUID>
     let minScore: Int
     let maxScore: Int
 
     init(card: Card) {
         let entries = card.players.map { (player: $0, score: card.getTotal(for: $0)) }
         scoreEntries = entries
+        winnerIDs = Set(card.winners.map(\.id))
         minScore = entries.map(\.score).min() ?? 0
         maxScore = entries.map(\.score).max() ?? 0
     }
@@ -117,7 +119,7 @@ private struct CardScoreNumberLine: View {
                 }
 
                 ForEach(scoreEntries, id: \.player.id) { entry in
-                    let isWinner = entry.score == minScore
+                    let isWinner = winnerIDs.contains(entry.player.id)
 
                     PlayerImage(player: entry.player)
                         .frame(width: isWinner ? 32 : 26, height: isWinner ? 32 : 26)

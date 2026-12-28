@@ -43,33 +43,39 @@ struct PlayerDetails: View {
                             .foregroundStyle(.secondary)
                     }
 
-                    LabeledContent {
-                        Text(player.averageScore, format: .number.precision(.fractionLength(2)))
-                            .fontWeight(.medium)
-                            .monospacedDigit()
-                    } label: {
-                        Label("Average Score", systemImage: "chart.bar.fill")
-                            .foregroundStyle(.secondary)
+                    if let averageScore = player.averageScore {
+                        LabeledContent {
+                            Text(averageScore, format: .number.precision(.fractionLength(2)))
+                                .fontWeight(.medium)
+                                .monospacedDigit()
+                        } label: {
+                            Label("Average Score", systemImage: "chart.bar.fill")
+                                .foregroundStyle(.secondary)
+                        }
                     }
 
-                    LabeledContent {
-                        Text(player.bestScore, format: .number)
-                            .fontWeight(.semibold)
-                            .monospacedDigit()
-                            .foregroundStyle(.green)
-                    } label: {
-                        Label("Best Card", systemImage: "arrow.down.circle.fill")
-                            .foregroundStyle(.secondary)
+                    if let bestScore = player.bestScore {
+                        LabeledContent {
+                            Text(bestScore, format: .number)
+                                .fontWeight(.semibold)
+                                .monospacedDigit()
+                                .foregroundStyle(.green)
+                        } label: {
+                            Label("Best Card", systemImage: "arrow.down.circle.fill")
+                                .foregroundStyle(.secondary)
+                        }
                     }
 
-                    LabeledContent {
-                        Text(player.worstScore, format: .number)
-                            .fontWeight(.semibold)
-                            .monospacedDigit()
-                            .foregroundStyle(.orange)
-                    } label: {
-                        Label("Worst Card", systemImage: "arrow.up.circle.fill")
-                            .foregroundStyle(.secondary)
+                    if let worstScore = player.worstScore {
+                        LabeledContent {
+                            Text(worstScore, format: .number)
+                                .fontWeight(.semibold)
+                                .monospacedDigit()
+                                .foregroundStyle(.orange)
+                        } label: {
+                            Label("Worst Card", systemImage: "arrow.up.circle.fill")
+                                .foregroundStyle(.secondary)
+                        }
                     }
 
                     if let bestHole = player.bestHole {
