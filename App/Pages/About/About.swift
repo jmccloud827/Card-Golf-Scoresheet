@@ -1,3 +1,4 @@
+import SFSafeSymbols
 import SwiftUI
 
 /// Version and Terms (REL-002, REL-003).
@@ -10,7 +11,7 @@ struct About: View {
 
             Section("Legal") {
                 Link(destination: .termsAndConditions) {
-                    Label("Terms and Conditions", systemImage: "text.document")
+                    Label("Terms and Conditions", systemSymbol: .textDocument)
                 }
             }
         }

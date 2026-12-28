@@ -9,7 +9,7 @@ An iPhone and iPad scoresheet for the card game Golf: 18 hands per card, lowest 
 - `App/App.swift`: entry point. Opens the store with `Store` and shows `StoreError` if it can't.
 - `App/Models/SchemaV1.swift`: the SwiftData models (`Card`, `Card.Hand`, `Card.Hand.Score`, `Card.PlayerOrder`, `Player`), stored properties only. Their logic is in `Card.swift` and `Player.swift`.
 - `App/Models/Route.swift`: what the card list pushes. `CardsList` turns each route into a view in one place.
-- `App/Pages/`: one file per page, each with a `#Preview`.
+- `App/Pages/<Page>/<Page>.swift`: one folder per page, each with a `#Preview`. Views used only by that page sit in its folder (the Scoresheet's rows, stepper and round-by-round view).
 - `App/Components/`: views shared by several pages. Extensions go in `Components/Extensions/<Type>+<Purpose>.swift`.
 - `Tests/UnitTests/`: Swift Testing. `TestGame` builds a card in an in-memory store.
 

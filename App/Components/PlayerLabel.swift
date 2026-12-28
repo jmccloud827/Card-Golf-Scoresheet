@@ -22,7 +22,7 @@ struct PlayerLabel: View {
         }
     }
     
-    @ViewBuilder private var image: some View {
+    private var image: some View {
         PlayerImage(player: player)
             .frame(width: size, height: size)
     }

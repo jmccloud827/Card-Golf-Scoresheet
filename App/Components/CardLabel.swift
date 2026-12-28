@@ -1,3 +1,4 @@
+import SFSafeSymbols
 import SwiftData
 import SwiftUI
 
@@ -5,7 +6,9 @@ struct CardLabel: View {
     let card: Card
 
     private var duration: String? {
-        guard let finished = card.finished else { return nil }
+        guard let finished = card.finished else {
+            return nil
+        }
         let formatter = DateComponentsFormatter()
         formatter.allowedUnits = [.hour, .minute]
         formatter.unitsStyle = .abbreviated
@@ -25,13 +28,14 @@ struct CardLabel: View {
             }
 
             HStack(spacing: 6) {
-                Image(systemName: "calendar")
+                Image(systemSymbol: .calendar)
                     .imageScale(.small)
 
                 Text(card.created.formatted(date: .abbreviated, time: .shortened))
 
                 if let duration {
                     Text("·")
+                        .accessibilityHidden(true)
 
                     Text(duration)
                 }
@@ -41,7 +45,7 @@ struct CardLabel: View {
             .lineLimit(1)
 
             VStack(alignment: .leading, spacing: 6) {
-                Label("\(card.players.count) players", systemImage: "person.2.fill")
+                Label("\(card.players.count) players", systemSymbol: .person2Fill)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
 
@@ -59,6 +63,7 @@ struct CardLabel: View {
             }
         }
         .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -67,7 +72,7 @@ struct CardStatusBadge: View {
 
     var body: some View {
         Label(card.finished != nil ? "Finished" : "In Progress",
-              systemImage: card.finished != nil ? "checkmark.circle.fill" : "repeat.circle.fill")
+              systemSymbol: card.finished != nil ? .checkmarkCircleFill : .repeatCircleFill)
             .font(.caption.weight(.semibold))
             .foregroundStyle(card.finished != nil ? .green : .accentColor)
             .padding(.horizontal, 8)
@@ -91,7 +96,9 @@ private struct CardScoreNumberLine: View {
     }
 
     private func xPosition(for score: Int, in width: CGFloat) -> CGFloat {
-        guard maxScore > minScore else { return width / 2 }
+        guard maxScore > minScore else {
+            return width / 2
+        }
         let ratio = Double(score - minScore) / Double(maxScore - minScore)
         return 18 + CGFloat(ratio) * (width - 36)
     }

@@ -1,3 +1,4 @@
+import SFSafeSymbols
 import SwiftData
 import SwiftUI
 
@@ -41,7 +42,7 @@ struct CardsList: View {
                 Section {
                     if cards.isEmpty {
                         ContentUnavailableView("No Cards",
-                                               systemImage: "suit.spade",
+                                               systemSymbol: .suitSpade,
                                                description: Text("New cards will appear here once added."))
                     } else {
                         ForEach(cards) { card in
@@ -53,14 +54,14 @@ struct CardsList: View {
                                     cardToDelete = card
                                     showDeleteConfirmation = true
                                 } label: {
-                                    Label("Delete", systemImage: "trash")
+                                    Label("Delete", systemSymbol: .trash)
                                 }
 
                                 if card.finished == nil {
                                     Button {
                                         card.markAsFinished()
                                     } label: {
-                                        Label("Mark as finished", systemImage: "checkmark")
+                                        Label("Mark as finished", systemSymbol: .checkmark)
                                     }
                                     .tint(.green)
                                 }
@@ -73,7 +74,7 @@ struct CardsList: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink(value: Route.about) {
-                        Label("About", systemImage: "info.circle")
+                        Label("About", systemSymbol: .infoCircle)
                     }
                 }
 
@@ -81,12 +82,13 @@ struct CardsList: View {
                     addCardButton
                 }
             }
+            // swiftlint:disable:next sheet_is_presented - a new card starts empty
             .fullScreenCover(isPresented: $isShowingNewCardSheet) {
                 NewCardEditor()
             }
             .confirmationDialog("Delete “\(cardToDelete?.name ?? "")”?",
-                                 isPresented: $showDeleteConfirmation,
-                                 titleVisibility: .visible) {
+                                isPresented: $showDeleteConfirmation,
+                                titleVisibility: .visible) {
                 Button("Delete", role: .destructive) {
                     if let cardToDelete {
                         modelContext.delete(cardToDelete)
@@ -106,7 +108,7 @@ struct CardsList: View {
             }
         } detail: {
             ContentUnavailableView("No Card Selected",
-                                   systemImage: "suit.spade",
+                                   systemSymbol: .suitSpade,
                                    description: Text("Choose a card from the list to view its scoresheet."))
         }
     }
@@ -119,14 +121,14 @@ struct CardsList: View {
             if let card = modelContext.model(for: id) as? Card {
                 Scoresheet(card: card)
             } else {
-                ContentUnavailableView("Card Not Found", systemImage: "suit.spade")
+                ContentUnavailableView("Card Not Found", systemSymbol: .suitSpade)
             }
 
         case let .player(id):
             if let player = modelContext.model(for: id) as? Player {
                 PlayerDetails(player: player)
             } else {
-                ContentUnavailableView("Player Not Found", systemImage: "person.crop.circle.badge.questionmark")
+                ContentUnavailableView("Player Not Found", systemSymbol: .personCropCircleBadgeQuestionmark)
             }
 
         case .about:
@@ -138,7 +140,7 @@ struct CardsList: View {
         Button {
             isShowingNewCardSheet = true
         } label: {
-            Label("Add Card", systemImage: "plus")
+            Label("Add Card", systemSymbol: .plus)
         }
     }
 
@@ -153,7 +155,7 @@ struct CardsList: View {
                     .foregroundStyle(.secondary)
                     .frame(width: 100, height: 100)
                     .overlay {
-                        Image(systemName: "plus")
+                        Image(systemSymbol: .plus)
                             .font(.title2)
                             .foregroundStyle(.secondary)
                     }

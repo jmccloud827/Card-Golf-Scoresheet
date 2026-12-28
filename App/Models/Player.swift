@@ -1,36 +1,16 @@
 import Foundation
 import SwiftData
-import SwiftUI
 
 extension Player {
-    var avatarColor: Color {
-        AvatarColor(rawValue: avatarColorIndex)?.color ?? .gray
-    }
-
     enum AvatarColor: Int, CaseIterable {
         case red, orange, green, mint, teal, cyan, blue, indigo, purple, pink
-
-        var color: Color {
-            switch self {
-            case .red: .red
-            case .orange: .orange
-            case .green: .green
-            case .mint: .mint
-            case .teal: .teal
-            case .cyan: .cyan
-            case .blue: .blue
-            case .indigo: .indigo
-            case .purple: .purple
-            case .pink: .pink
-            }
-        }
     }
 
     static let emojiOptions = [
         "🐶", "🐱", "🐭", "🐹", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯",
         "🦁", "🐮", "🐷", "🐸", "🐵", "🐔", "🐧", "🐦", "🦆", "🦉",
         "🐺", "🐗", "🐴", "🦄", "🐝", "🐢", "🐍", "🦎", "🐙", "🦑",
-        "🐠", "🐬", "🐳", "🦈", "🐊", "🦓", "🦒", "🐘", "🦔", "🐿️",
+        "🐠", "🐬", "🐳", "🦈", "🐊", "🦓", "🦒", "🐘", "🦔", "🐿️"
     ]
 
     var completedCards: [Card] {
@@ -39,7 +19,9 @@ extension Player {
 
     /// The average total across finished cards, or `nil` before the player has finished one.
     var averageScore: Double? {
-        guard !completedCards.isEmpty else { return nil }
+        guard !completedCards.isEmpty else {
+            return nil
+        }
         let totalOfAllCards = completedCards.map { $0.getTotal(for: self) }.reduce(0, +)
         return Double(totalOfAllCards) / Double(completedCards.count)
     }
@@ -60,11 +42,13 @@ extension Player {
 
     /// Finished cards where the player had the lowest total, ties included.
     var wins: Int {
-        completedCards.filter { $0.isWinner(self) }.count
+        completedCards.count { $0.isWinner(self) }
     }
 
     var winRate: Double {
-        guard cardsPlayed > 0 else { return 0 }
+        guard cardsPlayed > 0 else {
+            return 0
+        }
         return Double(wins) / Double(cardsPlayed)
     }
 
@@ -76,7 +60,10 @@ extension Player {
     }
 
     struct ScorePoint: Identifiable {
-        var id: Date { date }
+        var id: Date {
+            date
+        }
+
         let date: Date
         let score: Int
     }

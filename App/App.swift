@@ -1,3 +1,4 @@
+import SFSafeSymbols
 import SwiftData
 import SwiftUI
 
@@ -23,7 +24,7 @@ struct App: SwiftUI.App {
 
 /// App Icon
 #Preview {
-    Image(systemName: "suit.spade.fill")
+    Image(systemSymbol: .suitSpadeFill)
         .resizable()
         .aspectRatio(contentMode: .fit)
         .foregroundStyle(.white)

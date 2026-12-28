@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CA0000000000000000000215 /* RoundByRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000115 /* RoundByRoundView.swift */; };
+		CA0000000000000000000214 /* StepperButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000114 /* StepperButton.swift */; };
+		CA0000000000000000000213 /* ResultsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000113 /* ResultsRow.swift */; };
+		CA0000000000000000000212 /* HandRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000112 /* HandRow.swift */; };
+		CA0000000000000000000211 /* GridRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000111 /* GridRule.swift */; };
+		CA0000000000000000000210 /* View+ScoreCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000110 /* View+ScoreCard.swift */; };
+		CA000000000000000000B001 /* SFSafeSymbols in Frameworks */ = {isa = PBXBuildFile; productRef = CA000000000000000000B002 /* SFSafeSymbols */; };
 		3022A3FE2FBCA423005EA2EB /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3022A3FD2FBCA423005EA2EB /* App.swift */; };
 		3022A4002FBCA423005EA2EB /* CardsList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3022A3FF2FBCA423005EA2EB /* CardsList.swift */; };
 		3022A4022FBCA423005EA2EB /* Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3022A4012FBCA423005EA2EB /* Card.swift */; };
@@ -24,6 +31,7 @@
 		CA0000000000000000000203 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000103 /* Store.swift */; };
 		CA0000000000000000000204 /* ModelContainer+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000104 /* ModelContainer+Preview.swift */; };
 		CA0000000000000000000205 /* StoreError.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000105 /* StoreError.swift */; };
+		CA000000000000000000020E /* Player+AvatarColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA000000000000000000010E /* Player+AvatarColor.swift */; };
 		CA0000000000000000000206 /* Logger+App.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000106 /* Logger+App.swift */; };
 		CA0000000000000000000207 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000107 /* Route.swift */; };
 		CA0000000000000000000208 /* UIImage+Avatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000108 /* UIImage+Avatar.swift */; };
@@ -45,6 +53,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		CA0000000000000000000115 /* RoundByRoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RoundByRoundView.swift"; sourceTree = "<group>"; };
+		CA0000000000000000000114 /* StepperButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepperButton.swift"; sourceTree = "<group>"; };
+		CA0000000000000000000113 /* ResultsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultsRow.swift"; sourceTree = "<group>"; };
+		CA0000000000000000000112 /* HandRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HandRow.swift"; sourceTree = "<group>"; };
+		CA0000000000000000000111 /* GridRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GridRule.swift"; sourceTree = "<group>"; };
+		CA0000000000000000000110 /* View+ScoreCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+ScoreCard.swift"; sourceTree = "<group>"; };
 		3022A3FA2FBCA422005EA2EB /* Card Golf Scoresheet.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Card Golf Scoresheet.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3022A3FD2FBCA423005EA2EB /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		3022A3FF2FBCA423005EA2EB /* CardsList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardsList.swift; sourceTree = "<group>"; };
@@ -63,6 +77,7 @@
 		CA0000000000000000000103 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Store.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000104 /* ModelContainer+Preview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ModelContainer+Preview.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000105 /* StoreError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StoreError.swift"; sourceTree = "<group>"; };
+		CA000000000000000000010E /* Player+AvatarColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Player+AvatarColor.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000106 /* Logger+App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Logger+App.swift"; sourceTree = "<group>"; };
 		CA000000000000000000A002 /* UnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA0000000000000000000107 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Route.swift"; sourceTree = "<group>"; };
@@ -87,6 +102,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CA000000000000000000B001 /* SFSafeSymbols in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -153,15 +169,69 @@
 			path = Other;
 			sourceTree = "<group>";
 		};
-		3022A40D2FBCAAEF005EA2EB /* Pages */ = {
+		CA000000000000000000C005 /* About */ = {
+			isa = PBXGroup;
+			children = (
+				CA000000000000000000010C /* About.swift */,
+			);
+			path = About;
+			sourceTree = "<group>";
+		};
+		CA000000000000000000C000 /* CardsList */ = {
 			isa = PBXGroup;
 			children = (
 				3022A3FF2FBCA423005EA2EB /* CardsList.swift */,
+			);
+			path = CardsList;
+			sourceTree = "<group>";
+		};
+		CA000000000000000000C001 /* NewCardEditor */ = {
+			isa = PBXGroup;
+			children = (
 				3022A4102FBCB4E2005EA2EB /* NewCardEditor.swift */,
+			);
+			path = NewCardEditor;
+			sourceTree = "<group>";
+		};
+		CA000000000000000000C002 /* PlayerDetails */ = {
+			isa = PBXGroup;
+			children = (
 				3022A4162FBF48F3005EA2EB /* PlayerDetails.swift */,
+			);
+			path = PlayerDetails;
+			sourceTree = "<group>";
+		};
+		CA000000000000000000C003 /* Scoresheet */ = {
+			isa = PBXGroup;
+			children = (
 				3022A4122FBCB984005EA2EB /* Scoresheet.swift */,
+				CA0000000000000000000111 /* GridRule.swift */,
+				CA0000000000000000000112 /* HandRow.swift */,
+				CA0000000000000000000113 /* ResultsRow.swift */,
+				CA0000000000000000000115 /* RoundByRoundView.swift */,
+				CA0000000000000000000114 /* StepperButton.swift */,
+				CA0000000000000000000110 /* View+ScoreCard.swift */,
+			);
+			path = Scoresheet;
+			sourceTree = "<group>";
+		};
+		CA000000000000000000C004 /* StoreError */ = {
+			isa = PBXGroup;
+			children = (
 				CA0000000000000000000105 /* StoreError.swift */,
-				CA000000000000000000010C /* About.swift */,
+			);
+			path = StoreError;
+			sourceTree = "<group>";
+		};
+		3022A40D2FBCAAEF005EA2EB /* Pages */ = {
+			isa = PBXGroup;
+			children = (
+				CA000000000000000000C005 /* About */,
+				CA000000000000000000C000 /* CardsList */,
+				CA000000000000000000C001 /* NewCardEditor */,
+				CA000000000000000000C002 /* PlayerDetails */,
+				CA000000000000000000C003 /* Scoresheet */,
+				CA000000000000000000C004 /* StoreError */,
 			);
 			path = Pages;
 			sourceTree = "<group>";
@@ -182,6 +252,7 @@
 			isa = PBXGroup;
 			children = (
 				CA0000000000000000000106 /* Logger+App.swift */,
+				CA000000000000000000010E /* Player+AvatarColor.swift */,
 				CA000000000000000000010B /* Bundle+Version.swift */,
 				CA000000000000000000010A /* URL+Links.swift */,
 				CA0000000000000000000109 /* URL+Static.swift */,
@@ -215,6 +286,7 @@
 			);
 			name = "Card Golf Scoresheet";
 			packageProductDependencies = (
+				CA000000000000000000B002 /* SFSafeSymbols */,
 			);
 			productName = "Card Golf Scoresheet";
 			productReference = 3022A3FA2FBCA422005EA2EB /* Card Golf Scoresheet.app */;
@@ -269,6 +341,9 @@
 			);
 			mainGroup = 3022A3F12FBCA422005EA2EB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				CA000000000000000000B003 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 3022A3FB2FBCA422005EA2EB /* Products */;
 			projectDirPath = "";
@@ -308,6 +383,12 @@
 				3022A41E2FC0C22B005EA2EB /* PlayerImage.swift in Sources */,
 				3022A41A2FBF49EC005EA2EB /* PlayerLabel.swift in Sources */,
 				3022A4132FBCB984005EA2EB /* Scoresheet.swift in Sources */,
+				CA0000000000000000000215 /* RoundByRoundView.swift in Sources */,
+				CA0000000000000000000214 /* StepperButton.swift in Sources */,
+				CA0000000000000000000213 /* ResultsRow.swift in Sources */,
+				CA0000000000000000000212 /* HandRow.swift in Sources */,
+				CA0000000000000000000211 /* GridRule.swift in Sources */,
+				CA0000000000000000000210 /* View+ScoreCard.swift in Sources */,
 				3022A41C2FC09F99005EA2EB /* PlayerLabelEditor.swift in Sources */,
 				3022A4002FBCA423005EA2EB /* CardsList.swift in Sources */,
 				3022A4022FBCA423005EA2EB /* Card.swift in Sources */,
@@ -321,6 +402,7 @@
 				CA0000000000000000000204 /* ModelContainer+Preview.swift in Sources */,
 				CA0000000000000000000205 /* StoreError.swift in Sources */,
 				CA0000000000000000000206 /* Logger+App.swift in Sources */,
+				CA000000000000000000020E /* Player+AvatarColor.swift in Sources */,
 				CA000000000000000000020C /* About.swift in Sources */,
 				CA000000000000000000020B /* Bundle+Version.swift in Sources */,
 				CA000000000000000000020A /* URL+Links.swift in Sources */,
@@ -609,6 +691,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		CA000000000000000000B003 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SFSafeSymbols/SFSafeSymbols.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 7.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		CA000000000000000000B002 /* SFSafeSymbols */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = CA000000000000000000B003 /* XCRemoteSwiftPackageReference "SFSafeSymbols" */;
+			productName = SFSafeSymbols;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3022A3F22FBCA422005EA2EB /* Project object */;
 }

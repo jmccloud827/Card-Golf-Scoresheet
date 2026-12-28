@@ -1,4 +1,5 @@
 import Charts
+import SFSafeSymbols
 import SwiftData
 import SwiftUI
 
@@ -25,7 +26,7 @@ struct PlayerDetails: View {
                             .fontWeight(.medium)
                             .monospacedDigit()
                     } label: {
-                        Label("Cards Played", systemImage: "flag.checkered")
+                        Label("Cards Played", systemSymbol: .flagPatternCheckered)
                             .foregroundStyle(.secondary)
                     }
 
@@ -39,7 +40,7 @@ struct PlayerDetails: View {
                         .fontWeight(.medium)
                         .monospacedDigit()
                     } label: {
-                        Label("Wins", systemImage: "trophy.fill")
+                        Label("Wins", systemSymbol: .trophyFill)
                             .foregroundStyle(.secondary)
                     }
 
@@ -49,7 +50,7 @@ struct PlayerDetails: View {
                                 .fontWeight(.medium)
                                 .monospacedDigit()
                         } label: {
-                            Label("Average Score", systemImage: "chart.bar.fill")
+                            Label("Average Score", systemSymbol: .chartBarFill)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -61,7 +62,7 @@ struct PlayerDetails: View {
                                 .monospacedDigit()
                                 .foregroundStyle(.green)
                         } label: {
-                            Label("Best Card", systemImage: "arrow.down.circle.fill")
+                            Label("Best Card", systemSymbol: .arrowDownCircleFill)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -73,7 +74,7 @@ struct PlayerDetails: View {
                                 .monospacedDigit()
                                 .foregroundStyle(.orange)
                         } label: {
-                            Label("Worst Card", systemImage: "arrow.up.circle.fill")
+                            Label("Worst Card", systemSymbol: .arrowUpCircleFill)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -85,7 +86,7 @@ struct PlayerDetails: View {
                                 .monospacedDigit()
                                 .foregroundStyle(.green)
                         } label: {
-                            Label("Best Hole", systemImage: "target")
+                            Label("Best Hole", systemSymbol: .target)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -93,7 +94,7 @@ struct PlayerDetails: View {
             } else {
                 Section {
                     ContentUnavailableView("No Stats Yet",
-                                           systemImage: "chart.bar",
+                                           systemSymbol: .chartBar,
                                            description: Text("Finish a card with this player to see their stats here."))
                         .listRowInsets(.init())
                 }
@@ -108,27 +109,18 @@ struct PlayerDetails: View {
 private struct ScoreTrendChart: View {
     let history: [Player.ScorePoint]
 
-    @Environment(\.colorScheme) private var colorScheme
     @State private var selectedDate: Date?
 
-    private var tooltipBackground: Color {
-        colorScheme == .dark ? Color(white: 0.22) : Color(white: 0.97)
-    }
-
-    private var tooltipBorder: Color {
-        colorScheme == .dark ? .white.opacity(0.15) : .black.opacity(0.1)
-    }
-
-    private var tooltipTextColor: Color {
-        colorScheme == .dark ? .white : .black
-    }
+    private let tooltipBackground = Color(uiColor: .secondarySystemGroupedBackground)
+    private let tooltipBorder = Color(uiColor: .separator)
+    private let tooltipTextColor = Color.primary
 
     private var selectedPoint: Player.ScorePoint? {
         guard let selectedDate else {
             return nil
         }
-        return history.min {
-            abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate))
+        return history.min { first, second in
+            abs(first.date.timeIntervalSince(selectedDate)) < abs(second.date.timeIntervalSince(selectedDate))
         }
     }
 
@@ -202,6 +194,8 @@ private struct ScoreTrendChart: View {
 }
 
 #Preview {
-    let _ = Card.examples
-    PlayerDetails(player: .example1)
+    NavigationStack {
+        PlayerDetails(player: .example1)
+    }
+    .modelContainer(.previewContainer)
 }

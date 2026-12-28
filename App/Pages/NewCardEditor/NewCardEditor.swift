@@ -1,5 +1,6 @@
-import SwiftUI
+import SFSafeSymbols
 import SwiftData
+import SwiftUI
 
 struct NewCardEditor: View {
     @Environment(\.modelContext) private var modelContext
@@ -21,7 +22,7 @@ struct NewCardEditor: View {
                         modelContext.insert(player)
                         selectedPlayers.append(player)
                     } label: {
-                        Label("Add New Player", systemImage: "plus")
+                        Label("Add New Player", systemSymbol: .plus)
                     }
 
                     ForEach(selectedPlayers, id: \.id) { player in
@@ -35,8 +36,8 @@ struct NewCardEditor: View {
                     Text("Players (\(selectedPlayers.count))")
                         .contentTransition(.numericText())
                 }
-                .alignmentGuide(.listRowSeparatorLeading) { viewDimensions in
-                  0
+                .alignmentGuide(.listRowSeparatorLeading) { _ in
+                    0
                 }
 
                 Section("Recent Players") {
@@ -45,8 +46,8 @@ struct NewCardEditor: View {
                             .id("recent-\(player.id)")
                     }
                 }
-                .alignmentGuide(.listRowSeparatorLeading) { viewDimensions in
-                  0
+                .alignmentGuide(.listRowSeparatorLeading) { _ in
+                    0
                 }
             }
             .scrollDismissesKeyboard(.interactively)
@@ -97,7 +98,7 @@ struct SelectablePlayerLabel: View {
                     }
                 }
             } label: {
-                Image(systemName: selectedPlayers.contains(player) ? "minus.circle.fill" :  "plus.circle.fill")
+                Image(systemSymbol: selectedPlayers.contains(player) ? .minusCircleFill : .plusCircleFill)
                     .resizable()
                     .aspectRatio(contentMode: .fit)
                     .frame(width: 25, height: 25)
@@ -106,6 +107,7 @@ struct SelectablePlayerLabel: View {
                     .contentTransition(.symbolEffect(.replace))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(selectedPlayers.contains(player) ? "Remove \(player.name)" : "Add \(player.name)")
         }
     }
 }

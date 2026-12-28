@@ -20,6 +20,8 @@ struct PlayerLabelEditor: View {
                     .foregroundStyle(.foreground)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Change Photo")
+            .accessibilityValue(player.name)
 
             TextField("Name", text: $player.name)
         }
@@ -36,6 +38,7 @@ struct PlayerLabelEditor: View {
         .task(id: photo) {
             await loadPickedPhoto()
         }
+        // swiftlint:disable:next sheet_is_presented - the camera shows no data
         .fullScreenCover(isPresented: $showCamera) {
             cameraView
         }
@@ -60,7 +63,7 @@ struct PlayerLabelEditor: View {
         }
     }
 
-    @ViewBuilder private var image: some View {
+    private var image: some View {
         PlayerImage(player: player)
     }
     
@@ -94,7 +97,7 @@ private struct CameraView: UIViewControllerRepresentable {
     }
 }
 
-private class Coordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
+private final class Coordinator: NSObject, UINavigationControllerDelegate, UIImagePickerControllerDelegate {
     var parent: CameraView
     
     init(parent: CameraView) {
