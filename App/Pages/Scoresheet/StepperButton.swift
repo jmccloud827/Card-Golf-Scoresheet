@@ -1,7 +1,9 @@
 import SFSafeSymbols
 import SwiftUI
 
+/// A + or − control that repeats while held. VoiceOver sees it as a button named `label`.
 struct StepperButton: View {
+    let label: String
     let symbol: SFSymbol
     var tint: Color = .primary
     let action: () -> Void
@@ -33,6 +35,11 @@ struct StepperButton: View {
                         action()
                     }
                 })
+            .accessibilityLabel(label)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction {
+                action()
+            }
     }
 
     private func startRepeating() {
@@ -57,7 +64,7 @@ struct StepperButton: View {
 
 #Preview {
     HStack(spacing: 30) {
-        StepperButton(symbol: .minusCircleFill, tint: .secondary) {}
-        StepperButton(symbol: .plusCircleFill, tint: .accentColor) {}
+        StepperButton(label: "Lower Score", symbol: .minusCircleFill, tint: .secondary) {}
+        StepperButton(label: "Raise Score", symbol: .plusCircleFill, tint: .accentColor) {}
     }
 }

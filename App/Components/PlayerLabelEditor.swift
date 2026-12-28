@@ -51,7 +51,7 @@ struct PlayerLabelEditor: View {
         }
         do {
             guard let data = try await photo.loadTransferable(type: Data.self),
-                  let picture = UIImage(data: data)?.avatarData() else {
+                  let picture = await UIImage.avatarData(from: data) else {
                 Logger.photos.error("The chosen photo couldn't be read as an image")
                 return
             }
@@ -69,8 +69,15 @@ struct PlayerLabelEditor: View {
     
     private var cameraView: some View {
         CameraView(sourceType: .camera) { uiImage in
-            withAnimation {
-                player.picture = uiImage?.avatarData()
+            guard let uiImage else {
+                return
+            }
+            // Bridges the UIKit delegate callback to the async resize (CONC-005).
+            Task {
+                let picture = await UIImage.avatarData(from: uiImage)
+                withAnimation {
+                    player.picture = picture
+                }
             }
         }
         .ignoresSafeArea()

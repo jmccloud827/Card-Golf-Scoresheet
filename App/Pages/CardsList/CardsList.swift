@@ -173,3 +173,8 @@ struct CardsList: View {
     CardsList()
         .modelContainer(.previewContainer)
 }
+
+#Preview("No Cards") {
+    CardsList()
+        .modelContainer(.emptyPreviewContainer)
+}

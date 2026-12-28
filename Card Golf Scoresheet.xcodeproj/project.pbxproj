@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CA0000000000000000000220 /* ScorePosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000120 /* ScorePosition.swift */; };
 		CA0000000000000000000215 /* RoundByRoundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000115 /* RoundByRoundView.swift */; };
 		CA0000000000000000000214 /* StepperButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000114 /* StepperButton.swift */; };
 		CA0000000000000000000213 /* ResultsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000113 /* ResultsRow.swift */; };
@@ -53,6 +54,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		CA0000000000000000000120 /* ScorePosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ScorePosition.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000115 /* RoundByRoundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RoundByRoundView.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000114 /* StepperButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StepperButton.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000113 /* ResultsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ResultsRow.swift"; sourceTree = "<group>"; };
@@ -205,6 +207,7 @@
 			isa = PBXGroup;
 			children = (
 				3022A4122FBCB984005EA2EB /* Scoresheet.swift */,
+				CA0000000000000000000120 /* ScorePosition.swift */,
 				CA0000000000000000000111 /* GridRule.swift */,
 				CA0000000000000000000112 /* HandRow.swift */,
 				CA0000000000000000000113 /* ResultsRow.swift */,
@@ -383,6 +386,7 @@
 				3022A41E2FC0C22B005EA2EB /* PlayerImage.swift in Sources */,
 				3022A41A2FBF49EC005EA2EB /* PlayerLabel.swift in Sources */,
 				3022A4132FBCB984005EA2EB /* Scoresheet.swift in Sources */,
+				CA0000000000000000000220 /* ScorePosition.swift in Sources */,
 				CA0000000000000000000215 /* RoundByRoundView.swift in Sources */,
 				CA0000000000000000000214 /* StepperButton.swift in Sources */,
 				CA0000000000000000000213 /* ResultsRow.swift in Sources */,

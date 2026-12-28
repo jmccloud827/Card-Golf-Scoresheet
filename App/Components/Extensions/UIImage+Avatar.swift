@@ -2,12 +2,24 @@ import UIKit
 
 extension UIImage {
     /// The longest side of a saved player photo, in pixels. Avatars are drawn at 75 points at most.
-    static let avatarMaxPixels: CGFloat = 512
+    nonisolated static let avatarMaxPixels: CGFloat = 512
+
+    /// Decodes a picked photo and scales it down for `Player.picture`, away from the main actor (CONC-003).
+    @concurrent
+    static func avatarData(from data: Data) async -> Data? {
+        UIImage(data: data)?.avatarData()
+    }
+
+    /// Scales a camera photo down for `Player.picture`, away from the main actor (CONC-003).
+    @concurrent
+    static func avatarData(from image: UIImage) async -> Data? {
+        image.avatarData()
+    }
 
     /// The image scaled down to `avatarMaxPixels` and encoded as JPEG, for `Player.picture`.
     ///
     /// A full camera photo is several megabytes; this keeps each player's photo around 50 KB.
-    func avatarData() -> Data? {
+    nonisolated func avatarData() -> Data? {
         let longestSide = max(size.width, size.height) * scale
         let ratio = min(1, Self.avatarMaxPixels / max(longestSide, 1))
         let target = CGSize(width: (size.width * scale * ratio).rounded(), height: (size.height * scale * ratio).rounded())

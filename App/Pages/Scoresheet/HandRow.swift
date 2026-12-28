@@ -1,13 +1,15 @@
 import SwiftUI
 
 struct HandRow: View {
-    @Environment(Card.self) private var card
-    
     @Binding var hand: Card.Hand
-    var scorePosition: FocusState<Int?>.Binding
+    var scorePosition: FocusState<ScorePosition?>.Binding
     
     private var isAlternateRow: Bool {
         !hand.number.isMultiple(of: 2)
+    }
+
+    private var isFocusedRow: Bool {
+        scorePosition.wrappedValue?.hole == hand.number - 1
     }
 
     var body: some View {
@@ -28,11 +30,8 @@ struct HandRow: View {
                     Color.secondary.opacity(0.035)
                 }
 
-                if let scorePosition = scorePosition.wrappedValue {
-                    let mod = scorePosition % card.players.count
-                    if scorePosition - mod == hand.number * card.players.count {
-                        Color.secondary.opacity(0.25)
-                    }
+                if isFocusedRow {
+                    Color.secondary.opacity(0.25)
                 }
             }
 
@@ -41,7 +40,8 @@ struct HandRow: View {
                     Spacer(minLength: 0)
 
                     TextField("0", value: $score.value, format: .number)
-                        .focused(scorePosition, equals: $hand.wrappedValue.number * card.players.count + index)
+                        .focused(scorePosition, equals: ScorePosition(hole: hand.number - 1, player: index))
+                        .accessibilityLabel("Hole \(hand.number), \(score.playerName)")
                         .multilineTextAlignment(.trailing)
                         .keyboardType(.numberPad)
                         .padding(.horizontal, 5)
@@ -54,11 +54,8 @@ struct HandRow: View {
                         Color.secondary.opacity(0.035)
                     }
 
-                    if let scorePosition = scorePosition.wrappedValue {
-                        let mod = scorePosition % card.players.count
-                        if mod == index || scorePosition - mod == hand.number * card.players.count {
-                            Color.secondary.opacity(0.25)
-                        }
+                    if isFocusedRow || scorePosition.wrappedValue?.player == index {
+                        Color.secondary.opacity(0.25)
                     }
                 }
             }
@@ -68,7 +65,6 @@ struct HandRow: View {
 
 #Preview {
     @Previewable @State var hand = Card.example.hands[0]
-    @Previewable @FocusState var scorePosition: Int?
+    @Previewable @FocusState var scorePosition: ScorePosition?
     HandRow(hand: $hand, scorePosition: $scorePosition)
-        .environment(Card.example)
 }

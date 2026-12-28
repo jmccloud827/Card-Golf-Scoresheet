@@ -14,4 +14,13 @@ extension ModelContainer {
             fatalError("Couldn't create the preview container: \(error)")
         }
     }
+
+    /// An empty in-memory container, for previews of empty states (UI-003).
+    static var emptyPreviewContainer: ModelContainer {
+        do {
+            return try Store.makeContainer(inMemory: true)
+        } catch {
+            fatalError("Couldn't create the preview container: \(error)")
+        }
+    }
 }

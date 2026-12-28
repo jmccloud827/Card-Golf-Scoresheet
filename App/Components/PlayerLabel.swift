@@ -25,6 +25,7 @@ struct PlayerLabel: View {
     private var image: some View {
         PlayerImage(player: player)
             .frame(width: size, height: size)
+            .accessibilityHidden(true) // The name is shown beside it.
     }
     
     private var name: some View {

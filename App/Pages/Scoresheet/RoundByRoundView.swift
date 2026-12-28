@@ -2,7 +2,7 @@ import SFSafeSymbols
 import SwiftUI
 
 struct RoundByRoundView: View {
-    @Bindable var card: Card
+    let card: Card
     @Binding var holeIndex: Int
     var topInset: CGFloat = 0
 
@@ -55,6 +55,7 @@ struct RoundByRoundView: View {
                         HStack(spacing: 12) {
                             PlayerImage(player: player)
                                 .frame(width: 36, height: 36)
+                                .accessibilityHidden(true)
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(player.name)
@@ -68,7 +69,7 @@ struct RoundByRoundView: View {
                             Spacer()
 
                             HStack(spacing: 12) {
-                                StepperButton(symbol: .minusCircleFill, tint: .secondary) {
+                                StepperButton(label: "Lower \(player.name)’s Score", symbol: .minusCircleFill, tint: .secondary) {
                                     let score = hand.scores[index]
                                     score.value = (score.value ?? 0) - 1
                                 }
@@ -80,8 +81,9 @@ struct RoundByRoundView: View {
                                     .monospacedDigit()
                                     .frame(width: 44)
                                     .focused($focusedPlayerIndex, equals: index)
+                                    .accessibilityLabel("\(player.name)’s Score")
 
-                                StepperButton(symbol: .plusCircleFill, tint: .accentColor) {
+                                StepperButton(label: "Raise \(player.name)’s Score", symbol: .plusCircleFill, tint: .accentColor) {
                                     let score = hand.scores[index]
                                     score.value = (score.value ?? 0) + 1
                                 }

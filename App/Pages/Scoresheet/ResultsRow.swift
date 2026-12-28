@@ -1,13 +1,11 @@
 import SwiftUI
 
 struct ResultsRow: View {
-    @Environment(Card.self) private var card
-    
     let label: String
     let scores: [Int]
     let tint: Color
     var emphasized: Bool = false
-    let scorePosition: Int?
+    let scorePosition: ScorePosition?
 
     var body: some View {
         GridRow {
@@ -37,11 +35,8 @@ struct ResultsRow: View {
                     GridColumnRule()
                 }
                 .background {
-                    if let scorePosition {
-                        let mod = scorePosition % card.players.count
-                        if mod == index {
-                            Color.secondary.opacity(0.2)
-                        }
+                    if scorePosition?.player == index {
+                        Color.secondary.opacity(0.2)
                     }
 
                     tint.opacity(emphasized ? 0.18 : 0.12)
@@ -53,5 +48,4 @@ struct ResultsRow: View {
 
 #Preview {
     ResultsRow(label: "Total", scores: [36, 40, 42], tint: .accentColor, emphasized: true, scorePosition: nil)
-        .environment(Card.example)
 }

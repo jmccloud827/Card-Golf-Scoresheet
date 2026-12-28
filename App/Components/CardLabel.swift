@@ -9,10 +9,8 @@ struct CardLabel: View {
         guard let finished = card.finished else {
             return nil
         }
-        let formatter = DateComponentsFormatter()
-        formatter.allowedUnits = [.hour, .minute]
-        formatter.unitsStyle = .abbreviated
-        return formatter.string(from: card.created, to: finished)
+        return Duration.seconds(finished.timeIntervalSince(card.created))
+            .formatted(.units(allowed: [.hours, .minutes], width: .abbreviated))
     }
 
     var body: some View {
@@ -30,6 +28,7 @@ struct CardLabel: View {
             HStack(spacing: 6) {
                 Image(systemSymbol: .calendar)
                     .imageScale(.small)
+                    .accessibilityHidden(true)
 
                 Text(card.created.formatted(date: .abbreviated, time: .shortened))
 
@@ -136,6 +135,18 @@ private struct CardScoreNumberLine: View {
             }
         }
         .frame(height: 60)
+        .accessibilityElement()
+        .accessibilityLabel(accessibilitySummary)
+    }
+
+    /// What the number line shows, for VoiceOver: who won, with what.
+    private var accessibilitySummary: String {
+        let winners = scoreEntries.filter { winnerIDs.contains($0.player.id) }
+        guard let score = winners.first?.score else {
+            return ""
+        }
+        let names = winners.map(\.player.name).formatted(.list(type: .and))
+        return winners.count == 1 ? "\(names) won with \(score)" : "\(names) tied with \(score)"
     }
 }
 

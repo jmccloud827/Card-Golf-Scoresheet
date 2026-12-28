@@ -10,6 +10,8 @@ struct NewCardEditor: View {
     
     @State private var name = ""
     @State private var selectedPlayers: [Player] = []
+    /// Players made with "Add New Player". They're saved only if the card is created with them.
+    @State private var newPlayers: [Player] = []
 
     var body: some View {
         NavigationStack {
@@ -18,8 +20,8 @@ struct NewCardEditor: View {
                 
                 Section {
                     Button {
-                        let player = Player(name: "Player \(players.count + 1)")
-                        modelContext.insert(player)
+                        let player = Player(name: "Player \(players.count + newPlayers.count + 1)")
+                        newPlayers.append(player)
                         selectedPlayers.append(player)
                     } label: {
                         Label("Add New Player", systemSymbol: .plus)
@@ -41,7 +43,7 @@ struct NewCardEditor: View {
                 }
 
                 Section("Recent Players") {
-                    ForEach(players.filter { !selectedPlayers.contains($0) }, id: \.id) { player in
+                    ForEach((newPlayers + players).filter { !selectedPlayers.contains($0) }, id: \.id) { player in
                         SelectablePlayerLabel(player: player, selectedPlayers: $selectedPlayers)
                             .id("recent-\(player.id)")
                     }
@@ -65,6 +67,9 @@ struct NewCardEditor: View {
 
                 ToolbarItem {
                     Button("Create", role: .confirm) {
+                        for player in newPlayers where selectedPlayers.contains(player) {
+                            modelContext.insert(player)
+                        }
                         modelContext.insert(Card(name: name, players: selectedPlayers))
 
                         dismiss()

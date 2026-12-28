@@ -2,7 +2,7 @@
 
 Standards: v1.0 (existing)
 
-An iPhone and iPad scoresheet for the card game Golf: 18 hands per card, lowest total wins. The rules are in `../../SwiftUI-Standards/standards/` and the reasons for them in `../../SwiftUI-Standards/decisions/`. Run `../../SwiftUI-Standards/bin/check-all .` before every upload (REL-009). The last audit is `../../SwiftUI-Standards/audits/2026-12-25-Card-Golf-Scoresheet.md`.
+An iPhone and iPad scoresheet for the card game Golf: 18 hands per card, lowest total wins. The rules are in `../../SwiftUI-Standards/standards/` and the reasons for them in `../../SwiftUI-Standards/decisions/`. Run `../../SwiftUI-Standards/bin/check-all .` before every upload (REL-009). The last audit is `../../SwiftUI-Standards/audits/2026-12-28-Card-Golf-Scoresheet.md`.
 
 ## Layout
 
@@ -25,6 +25,9 @@ An iPhone and iPad scoresheet for the card game Golf: 18 hands per card, lowest 
 - **Old-data test:** `Tests/UnitTests/Fixtures/PreVersioning.store` was saved by the app before it had a versioned schema, including a photo stored inside the database. Every schema version must still open it (`StoreTests`).
 - **Deleting a card** deletes its hands, scores and player order. Players are never deleted with a card.
 - **Photos:** they're saved as a JPEG of at most 512 pixels (`UIImage.avatarData()`), outside the database file. Photos saved before that change are still full size until the player picks a new one.
+
+- Players made with "Add New Player" in the new-card editor aren't saved until the card is created with them; cancelling drops them.
+- The grid's focused field is a `ScorePosition` (hole index, player index). Its `next` and `previous` stop at the ends of the card.
 
 ## Standards exceptions
 

@@ -6,7 +6,7 @@ import SwiftUI
 struct PlayerDetails: View {
     @Environment(\.dismiss) private var dismiss
 
-    @Bindable var player: Player
+    let player: Player
 
     var body: some View {
         List {
@@ -198,4 +198,11 @@ private struct ScoreTrendChart: View {
         PlayerDetails(player: .example1)
     }
     .modelContainer(.previewContainer)
+}
+
+#Preview("No Stats Yet") {
+    NavigationStack {
+        PlayerDetails(player: Player(name: "New Player"))
+    }
+    .modelContainer(.emptyPreviewContainer)
 }

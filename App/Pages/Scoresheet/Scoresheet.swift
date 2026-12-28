@@ -18,7 +18,7 @@ struct Scoresheet: View {
     @State private var viewMode: ViewMode = .byHole
     @State private var holeIndex = 0
     @State private var topBarHeight: CGFloat = 0
-    @FocusState private var scorePosition: Int?
+    @FocusState private var scorePosition: ScorePosition?
 
     private enum ViewMode: String, CaseIterable {
         case byHole = "By Hole"
@@ -30,11 +30,19 @@ struct Scoresheet: View {
     }
 
     private var focusedScore: Card.Hand.Score? {
-        guard let scorePosition else {
+        guard let scorePosition, card.hands.indices.contains(scorePosition.hole) else {
             return nil
         }
-        let hand = card.hands[(scorePosition / card.players.count) - 1]
-        return hand.scores[scorePosition % card.players.count]
+        let scores = card.hands[scorePosition.hole].scores
+        return scores.indices.contains(scorePosition.player) ? scores[scorePosition.player] : nil
+    }
+
+    private var previousPosition: ScorePosition? {
+        scorePosition?.previous(holes: card.hands.count, players: card.players.count)
+    }
+
+    private var nextPosition: ScorePosition? {
+        scorePosition?.next(holes: card.hands.count, players: card.players.count)
     }
 
     var body: some View {
@@ -76,16 +84,18 @@ struct Scoresheet: View {
             if viewMode == .grid {
                 ToolbarItemGroup(placement: .keyboard) {
                     Button {
-                        scorePosition = scorePosition?.advanced(by: -1)
+                        scorePosition = previousPosition
                     } label: {
                         Label("Previous", systemSymbol: .chevronLeft)
                     }
+                    .disabled(previousPosition == nil)
 
                     Button {
-                        scorePosition = scorePosition?.advanced(by: 1)
+                        scorePosition = nextPosition
                     } label: {
                         Label("Next", systemSymbol: .chevronRight)
                     }
+                    .disabled(nextPosition == nil)
 
                     Spacer()
                 }
@@ -134,7 +144,6 @@ struct Scoresheet: View {
         .navigationTitle(card.name)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .environment(card)
     }
 
     private var topBar: some View {
@@ -157,7 +166,8 @@ struct Scoresheet: View {
                 Button {
                     goToPreviousHole()
                 } label: {
-                    Image(systemSymbol: .chevronLeft)
+                    Label("Previous Hole", systemSymbol: .chevronLeft)
+                        .labelStyle(.iconOnly)
                         .font(.headline)
                         .frame(width: 36, height: 36)
                 }
@@ -181,7 +191,8 @@ struct Scoresheet: View {
                 Button {
                     goToNextHole()
                 } label: {
-                    Image(systemSymbol: .chevronRight)
+                    Label("Next Hole", systemSymbol: .chevronRight)
+                        .labelStyle(.iconOnly)
                         .font(.headline)
                         .frame(width: 36, height: 36)
                 }
@@ -270,11 +281,8 @@ struct Scoresheet: View {
                 .background {
                     Color.secondary.opacity(0.05)
 
-                    if let scorePosition {
-                        let mod = scorePosition % card.players.count
-                        if mod == index {
-                            Color.secondary.opacity(0.25)
-                        }
+                    if scorePosition?.player == index {
+                        Color.secondary.opacity(0.25)
                     }
                 }
             }
