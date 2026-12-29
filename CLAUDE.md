@@ -1,6 +1,6 @@
 # Card Golf Scoresheet
 
-Standards: v1.0 (existing)
+Standards: v1.1 (existing)
 
 An iPhone and iPad scoresheet for the card game Golf: 18 hands per card, lowest total wins. The rules are in `../../SwiftUI-Standards/standards/` and the reasons for them in `../../SwiftUI-Standards/decisions/`. Run `../../SwiftUI-Standards/bin/check-all .` before every upload (REL-009). The last audit is `../../SwiftUI-Standards/audits/2026-12-28-Card-Golf-Scoresheet.md`.
 
