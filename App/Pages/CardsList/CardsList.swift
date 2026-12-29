@@ -72,12 +72,6 @@ struct CardsList: View {
                 }
             }
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    NavigationLink(value: Route.about) {
-                        Label("About", systemSymbol: .infoCircle)
-                    }
-                }
-
                 ToolbarItem(placement: .primaryAction) {
                     addCardButton
                 }
@@ -130,9 +124,6 @@ struct CardsList: View {
             } else {
                 ContentUnavailableView("Player Not Found", systemSymbol: .personCropCircleBadgeQuestionmark)
             }
-
-        case .about:
-            About()
         }
     }
 

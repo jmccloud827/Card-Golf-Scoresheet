@@ -36,10 +36,6 @@
 		CA0000000000000000000206 /* Logger+App.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000106 /* Logger+App.swift */; };
 		CA0000000000000000000207 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000107 /* Route.swift */; };
 		CA0000000000000000000208 /* UIImage+Avatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000108 /* UIImage+Avatar.swift */; };
-		CA0000000000000000000209 /* URL+Static.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000109 /* URL+Static.swift */; };
-		CA000000000000000000020A /* URL+Links.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA000000000000000000010A /* URL+Links.swift */; };
-		CA000000000000000000020B /* Bundle+Version.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA000000000000000000010B /* Bundle+Version.swift */; };
-		CA000000000000000000020C /* About.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA000000000000000000010C /* About.swift */; };
 		CA000000000000000000020D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = CA000000000000000000010D /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
@@ -84,10 +80,6 @@
 		CA000000000000000000A002 /* UnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA0000000000000000000107 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Route.swift"; sourceTree = "<group>"; };
 		CA0000000000000000000108 /* UIImage+Avatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Avatar.swift"; sourceTree = "<group>"; };
-		CA0000000000000000000109 /* URL+Static.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URL+Static.swift"; sourceTree = "<group>"; };
-		CA000000000000000000010A /* URL+Links.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "URL+Links.swift"; sourceTree = "<group>"; };
-		CA000000000000000000010B /* Bundle+Version.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Bundle+Version.swift"; sourceTree = "<group>"; };
-		CA000000000000000000010C /* About.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "About.swift"; sourceTree = "<group>"; };
 		CA000000000000000000010D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = "PrivacyInfo.xcprivacy"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -171,14 +163,6 @@
 			path = Other;
 			sourceTree = "<group>";
 		};
-		CA000000000000000000C005 /* About */ = {
-			isa = PBXGroup;
-			children = (
-				CA000000000000000000010C /* About.swift */,
-			);
-			path = About;
-			sourceTree = "<group>";
-		};
 		CA000000000000000000C000 /* CardsList */ = {
 			isa = PBXGroup;
 			children = (
@@ -229,7 +213,6 @@
 		3022A40D2FBCAAEF005EA2EB /* Pages */ = {
 			isa = PBXGroup;
 			children = (
-				CA000000000000000000C005 /* About */,
 				CA000000000000000000C000 /* CardsList */,
 				CA000000000000000000C001 /* NewCardEditor */,
 				CA000000000000000000C002 /* PlayerDetails */,
@@ -256,9 +239,6 @@
 			children = (
 				CA0000000000000000000106 /* Logger+App.swift */,
 				CA000000000000000000010E /* Player+AvatarColor.swift */,
-				CA000000000000000000010B /* Bundle+Version.swift */,
-				CA000000000000000000010A /* URL+Links.swift */,
-				CA0000000000000000000109 /* URL+Static.swift */,
 				CA0000000000000000000108 /* UIImage+Avatar.swift */,
 			);
 			path = Extensions;
@@ -407,10 +387,6 @@
 				CA0000000000000000000205 /* StoreError.swift in Sources */,
 				CA0000000000000000000206 /* Logger+App.swift in Sources */,
 				CA000000000000000000020E /* Player+AvatarColor.swift in Sources */,
-				CA000000000000000000020C /* About.swift in Sources */,
-				CA000000000000000000020B /* Bundle+Version.swift in Sources */,
-				CA000000000000000000020A /* URL+Links.swift in Sources */,
-				CA0000000000000000000209 /* URL+Static.swift in Sources */,
 				CA0000000000000000000208 /* UIImage+Avatar.swift in Sources */,
 				CA0000000000000000000207 /* Route.swift in Sources */,
 			);

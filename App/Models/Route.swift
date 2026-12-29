@@ -4,5 +4,4 @@ import SwiftData
 enum Route: Hashable {
     case card(PersistentIdentifier)
     case player(PersistentIdentifier)
-    case about
 }
