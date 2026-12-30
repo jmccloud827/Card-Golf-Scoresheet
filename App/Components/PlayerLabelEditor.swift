@@ -74,7 +74,10 @@ struct PlayerLabelEditor: View {
             }
             // Bridges the UIKit delegate callback to the async resize (CONC-005).
             Task {
-                let picture = await UIImage.avatarData(from: uiImage)
+                guard let picture = await UIImage.avatarData(from: uiImage) else {
+                    Logger.photos.error("The camera photo couldn't be processed")
+                    return
+                }
                 withAnimation {
                     player.picture = picture
                 }

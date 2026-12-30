@@ -71,6 +71,7 @@ struct NewCardEditor: View {
                             modelContext.insert(player)
                         }
                         modelContext.insert(Card(name: name, players: selectedPlayers))
+                        modelContext.saveNewModels()
 
                         dismiss()
                     }

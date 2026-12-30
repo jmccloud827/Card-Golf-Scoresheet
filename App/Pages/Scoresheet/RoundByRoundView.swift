@@ -6,7 +6,20 @@ struct RoundByRoundView: View {
     @Binding var holeIndex: Int
     var topInset: CGFloat = 0
 
-    @FocusState private var focusedPlayerIndex: Int?
+    /// Includes the hole, because neighbouring holes are loaded off screen and each has a field for every player.
+    @FocusState private var scorePosition: ScorePosition?
+
+    /// The player before the focused one on the same hole, or `nil` on the first.
+    private var previousPosition: ScorePosition? {
+        let position = scorePosition?.previous(holes: card.hands.count, players: card.players.count)
+        return position?.hole == scorePosition?.hole ? position : nil
+    }
+
+    /// The player after the focused one on the same hole, or `nil` on the last.
+    private var nextPosition: ScorePosition? {
+        let position = scorePosition?.next(holes: card.hands.count, players: card.players.count)
+        return position?.hole == scorePosition?.hole ? position : nil
+    }
 
     var body: some View {
         ScrollView(.horizontal) {
@@ -25,21 +38,23 @@ struct RoundByRoundView: View {
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Button {
-                    focusedPlayerIndex = focusedPlayerIndex.map { max(0, $0 - 1) }
+                    scorePosition = previousPosition
                 } label: {
                     Label("Previous", systemSymbol: .chevronLeft)
                 }
+                .disabled(previousPosition == nil)
 
                 Button {
-                    focusedPlayerIndex = focusedPlayerIndex.map { min(card.players.count - 1, $0 + 1) }
+                    scorePosition = nextPosition
                 } label: {
                     Label("Next", systemSymbol: .chevronRight)
                 }
+                .disabled(nextPosition == nil)
 
                 Spacer()
 
                 Button {
-                    focusedPlayerIndex = nil
+                    scorePosition = nil
                 } label: {
                     Label("Dismiss Keyboard", systemSymbol: .keyboardChevronCompactDown)
                 }
@@ -80,7 +95,7 @@ struct RoundByRoundView: View {
                                     .font(.title3.bold())
                                     .monospacedDigit()
                                     .frame(width: 44)
-                                    .focused($focusedPlayerIndex, equals: index)
+                                    .focused($scorePosition, equals: ScorePosition(hole: hand.number - 1, player: index))
                                     .accessibilityLabel("\(player.name)’s Score")
 
                                 StepperButton(label: "Raise \(player.name)’s Score", symbol: .plusCircleFill, tint: .accentColor) {

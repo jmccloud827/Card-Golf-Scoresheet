@@ -1,4 +1,4 @@
-/// The score field focused in the grid: a hole (an index into `Card.hands`) and a player (an index into `Card.players`).
+/// The focused score field: a hole (an index into `Card.hands`) and a player (an index into `Card.players`).
 ///
 /// Fields are ordered hole by hole, and player by player within a hole, the way the keyboard's
 /// Previous and Next buttons move. Both stop at the ends of the card instead of leaving it.

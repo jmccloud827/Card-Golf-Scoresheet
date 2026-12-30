@@ -101,9 +101,7 @@ struct CardsList: View {
                 destination(for: route)
             }
         } detail: {
-            ContentUnavailableView("No Card Selected",
-                                   systemSymbol: .suitSpade,
-                                   description: Text("Choose a card from the list to view its scoresheet."))
+            NoCardSelected()
         }
     }
 
@@ -112,11 +110,7 @@ struct CardsList: View {
     private func destination(for route: Route) -> some View {
         switch route {
         case let .card(id):
-            if let card = modelContext.model(for: id) as? Card {
-                Scoresheet(card: card)
-            } else {
-                ContentUnavailableView("Card Not Found", systemSymbol: .suitSpade)
-            }
+            OpenCard(id: id)
 
         case let .player(id):
             if let player = modelContext.model(for: id) as? Player {
@@ -139,6 +133,7 @@ struct CardsList: View {
         Button {
             let player = Player(name: "Player \(players.count + 1)")
             modelContext.insert(player)
+            modelContext.saveNewModels()
         } label: {
             VStack(spacing: 6) {
                 Circle()
@@ -157,6 +152,34 @@ struct CardsList: View {
             }
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// The scoresheet of the card with this ID, for as long as the card exists.
+///
+/// On iPad the list stays beside the scoresheet, so the open card can be deleted. The query
+/// notices, where a `Card` handed to `Scoresheet` would crash once its data is gone.
+private struct OpenCard: View {
+    @Query private var cards: [Card]
+
+    init(id: PersistentIdentifier) {
+        _cards = Query(filter: #Predicate<Card> { $0.persistentModelID == id }, sort: \.created)
+    }
+
+    var body: some View {
+        if let card = cards.first {
+            Scoresheet(card: card)
+        } else {
+            NoCardSelected()
+        }
+    }
+}
+
+private struct NoCardSelected: View {
+    var body: some View {
+        ContentUnavailableView("No Card Selected",
+                               systemSymbol: .suitSpade,
+                               description: Text("Choose a card from the list to view its scoresheet."))
     }
 }
 

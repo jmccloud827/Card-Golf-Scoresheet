@@ -14,6 +14,9 @@ final class Store {
         case failed(any Error)
     }
 
+    /// Set by the UI tests: data lives in memory only and starts empty, so tests never touch real data (DATA-005).
+    static let isUITesting = ProcessInfo.processInfo.arguments.contains("-UITesting")
+
     private(set) var state: State
 
     init() {
@@ -39,9 +42,11 @@ final class Store {
 
     private static func makeState() -> State {
         do {
-            let container = try makeContainer(inMemory: false)
+            let container = try makeContainer(inMemory: isUITesting)
             #if DEBUG
-                seedExamplesIfEmpty(container.mainContext)
+                if !isUITesting {
+                    seedExamplesIfEmpty(container.mainContext)
+                }
             #endif
             return .opened(container)
         } catch {
@@ -65,4 +70,18 @@ final class Store {
             }
         }
     #endif
+}
+
+extension ModelContext {
+    /// Saves newly inserted models now instead of at the next autosave.
+    ///
+    /// A model has a temporary `persistentModelID` until it's first saved. A `Route` made with that ID
+    /// stops working at the save, so call this before the user can open the new model.
+    func saveNewModels() {
+        do {
+            try save()
+        } catch {
+            Logger.store.error("Couldn't save new models: \(error.localizedDescription)")
+        }
+    }
 }
