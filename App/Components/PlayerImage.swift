@@ -18,7 +18,7 @@ struct PlayerImage: View {
                             .fill(player.avatarColor.gradient)
 
                         Text(player.avatarEmoji)
-                            .font(.system(size: geometry.size.width * 0.55)) // swiftlint:disable:this fixed_font_size - the emoji fills the avatar, so it follows its size
+                            .font(.system(size: geometry.size.width * 0.55)) // the emoji fills the avatar, so it follows its size
                             .minimumScaleFactor(0.5)
                     }
                 }
